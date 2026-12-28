@@ -1,0 +1,418 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; img-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Luftpost · Bug report</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#183541;background:#f2f1e9;font:16px/1.53 system-ui, sans-serif}main{max-width:820px;margin:32px auto;padding:0 20px}article{background:#fffef9;box-shadow:0 4px 18px #213c4310;border:1px solid #d4d7cf;border-radius:4px;padding:clamp(20px,5vw,44px);position:relative}article:before{content:'';position:absolute;inset:0 0 auto;height:6px;background:repeating-linear-gradient(115deg,#ab4536 0 16px,transparent 16px 30px,#1c5365 30px 46px,transparent 46px 60px)}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px}header b,header span,.sub{font-size:12px;text-transform:uppercase;letter-spacing:1.55px;font-weight:720}header span{color:#216651;letter-spacing:1px}h1,h2{font-family:Georgia,serif;font-weight:normal;line-height:1.12}h1{font-size:clamp(34px,6vw,48px);margin:19px 0 8px}h2{font-size:28px;margin:0 0 12px}p{margin:6px 0 14px}small,footer,details{font-size:14px;color:#465e64}footer{margin-top:17px;text-align:center}details{margin:12px 0 17px}summary{cursor:pointer;color:#154e61;font-weight:650}code{color:#1e4b54;font:0.93em Consolas,monospace;overflow-wrap:anywhere}ol{padding-left:21px}li{margin:6px 0}.picker{border:1.5px dashed #719a94;padding:21px;text-align:center;background:#f4f8f4;border-radius:6px}.picker.drag{border-color:#18483d;background:#e4f2e9}.picker small{display:block;margin-top:8px}button{font:inherit;font-weight:640;color:white;background:#185949;cursor:pointer;padding:10px 20px;border:0;border-radius:5px}button:hover{background:#0d4537}button.secondary{color:#185949;background:none;border:1px solid #98b3aa}button:focus-visible,summary:focus-visible{outline:3px solid #cc823e;outline-offset:3px}button:disabled{opacity:.5}.help{font-size:14px;margin:12px 0 0}#error{color:#8f3925;font-size:15px;white-space:pre-line;margin-top:10px}#error:empty{margin:0}section{border-top:1px solid #ccd6cf;margin-top:22px;padding-top:22px}dl{margin:0 0 13px}dl div{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid #e0e5df}dd{margin:0;text-align:right;font-weight:650;color:#165e4c}dd.dim{color:#6b5950}#note{font-size:15px}.actions{display:flex;align-items:center;flex-wrap:wrap;gap:12px}textarea{width:100%;margin:12px 0 5px;background:#f7f6f1;border:1px solid #d2d9d4;padding:12px;border-radius:5px;color:#183541;font:14px/1.5 Consolas,monospace;resize:vertical}#message{font-size:14px;color:#185949;margin:8px 0 0}#reset{font-size:14px}#counter{font-variant-numeric:tabular-nums}strong{font-weight:640}
+@media(max-width:520px){main{margin:14px auto;padding:0 9px}article{padding:21px 16px}header span,header b{font-size:10px}.picker{padding:13px}dl div{font-size:14px}}
+
+.story{border:0;margin:20px 0 0;padding:0}
+.story label{font-size:20px;font-weight:650}
+.story p,.optional p,#privacy{font-size:15px;margin:6px 0;color:#465e64}
+#description, #text{font:16px/1.45 system-ui,sans-serif;resize:vertical;display:block;margin:10px 0 14px}
+#description{background:#fff}
+.optional{border:1px solid #b2c4bd;border-radius:6px;padding:13px 15px;font-size:16px;background:#f8faf6;margin:20px 0}
+.optional summary span{font-size:12px;display:inline-block;background:#e4ede8;color:#215948;border-radius:4px;padding:1px 6px;margin-left:4px;vertical-align:middle}
+.optional details{margin-bottom:10px}
+.optional[open]>summary{margin-bottom:10px}
+
+#results{margin-top:14px;padding-top:14px}
+label.check{display:block;font-weight:640;color:#165e4c;margin:12px 0}input[type=checkbox]{accent-color:#185949;width:17px;height:17px;vertical-align:middle}
+#reset,#remove{font-size:15px}#remove{padding:7px 10px}
+#privacy{margin-bottom:12px}
+#share{margin-top:20px;padding-top:19px}
+#text{font:14px/1.5 Consolas,monospace}
+#copy:disabled{opacity:1;color:#f8faf6;background:#5c716c}
+textarea:focus-visible,input:focus-visible{outline:3px solid #cc823e;outline-offset:3px}
+@media (max-width:520px){header{flex-wrap:wrap;gap:4px}.optional{padding:12px}.optional summary span{margin-left:2px}.story p,#privacy{font-size:14px}}
+
+#groups{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}
+#groups button{font-size:14px;padding:7px 10px;text-align:left;background:#fffef9;color:#185949;border:1px solid #a6c1b6}
+#groups button[aria-pressed=true]{color:white;background:#185949;border-color:#185949}
+#values{border-top:1px solid #cdd9d1}
+.item{border-bottom:1px solid #cdd9d1}
+.item.active{background:#e8f2ed}
+.item label{display:flex;align-items:baseline;gap:8px;cursor:pointer;padding:9px 5px}
+.item label span{flex:1;overflow-wrap:anywhere}
+.item strong{font-size:14px;color:#226347}
+.item strong.dim{color:#775334;font-weight:500}
+.item label input{margin:0;transform:translateY(3px);flex-shrink:0}
+.item small{display:block;margin:-3px 6px 11px 30px}
+.item small b{color:#204e59;font-weight:600}
+#selection{margin:10px 0;color:#255744}
+#selection button{margin:0 6px 6px 0;padding:5px 9px;font-size:14px;text-align:left}
+#selection:empty{display:none}
+#results h2{margin-bottom:5px}
+#results p,#selection{font-size:14px}
+#choices{display:flex;gap:10px;justify-content:space-between;align-items:center;margin:10px 0}
+#choices label{font-size:14px;cursor:pointer}
+#choices input{margin:0 4px 0 0}
+#remove{flex-shrink:0}
+#summary{font-size:14px;line-height:1.55}
+.optional{padding:14px 16px}
+#text{max-height:23em;min-height:6em}
+@media(max-width:520px){#groups button{padding:6px 8px;font-size:13px}.item label{font-size:15px;gap:6px}.item strong{font-size:13px}.optional{padding:10px}#choices{flex-wrap:wrap}}
+</style></head>
+<body><main><article>
+<header><b>Luftpost &nbsp; / &nbsp; Pilot support</b><span>On this PC · Read only</span></header>
+<h1>Report a Luftpost bug</h1>
+<p>Describe the problem, then copy your report into a private message. Your report and saves stay on this PC. You can disconnect from the internet once it has loaded.</p>
+<noscript><p>JavaScript is required to build the report. You can also describe the problem directly in your private message.</p></noscript>
+<section class="story">
+<label for="description">What happened?</label>
+<p class="help" id="advice">Tell us where you were, what you expected and what happened instead. Mention the aircraft, activity and Luftpost version if you know them. Leave out names, account IDs and file paths.</p>
+<textarea id="description" rows="4" maxlength="3000" spellcheck="false" autocomplete="off" aria-describedby="advice" placeholder="I was flying the Beaver on a postal run. When I landed…"></textarea>
+</section>
+<details class="optional" id="optional">
+<summary>Check your Field Album <span>Optional</span></summary>
+<p>Check any of the 122 Field Album entries. The browser reads the files on this PC. Nothing is uploaded or changed. Only the results you tick will appear in the report.</p>
+<details open><summary>Where to find the files on Steam for Windows</summary>
+<ol><li>Close the simulator after your flight and let Steam finish syncing.</li>
+<li>In your Steam folder, open <code>userdata\&lt;your numeric account folder&gt;\2537590\remote</code>.</li>
+<li>Choose <code>profile_00</code> to check the Album. For <i>Home for Christmas</i>, you can also select <code>kh_persistentmissiondata</code> from the same save.</li></ol></details>
+
+<div class="picker" id="drop">
+<input type="file" id="files" multiple hidden>
+<button type="button" id="choose">Choose save files</button>
+<small>Or drop one or both files here · 64 MB maximum per file</small>
+</div>
+<div role="alert" id="error"></div>
+<p class="help">Select both files at once for a combined result. New files replace the previous results. Tested with Luftpost 0.1.17 on Steam for Windows.</p>
+<section id="results" hidden>
+<h2 id="score">Your Field Album</h2>
+<p id="summary" role="status"></p>
+<div id="groups" role="group" aria-label="Album section"></div>
+<div id="choices">
+<label id="showlabel"><input type="checkbox" id="reveal" autocomplete="off"> Show undiscovered names (spoilers)</label>
+<button type="button" class="secondary" id="remove">Remove save</button>
+</div>
+<p>Tick the entries to include in your report. “No entry” means the save has no record for that item. It can’t tell us about an attempt the game missed.</p>
+<div id="values"></div>
+</section>
+</details>
+<section id="share">
+<h2>Review your report</h2>
+<div id="selection" aria-label="Selected results"></div>
+<p id="privacy">Only the text below will be copied. Check for personal details, then paste the report into your private message. Please keep your saves on your PC.</p>
+<textarea aria-label="Report to copy" id="text" readonly autocomplete="off" rows="4" spellcheck="false" placeholder="Your report will appear here."></textarea>
+<div class="actions"><button type="button" id="copy" disabled>Copy report</button><button type="button" class="secondary" id="reset">Clear all</button></div>
+<p id="message" role="status"></p></section>
+</article><footer>The World That Flies &nbsp; · &nbsp; Alpine Stories from a Different Today</footer>
+</main><script>
+'use strict';
+// Catalogue order and labels from Luftpost 0.1.17. No save data is embedded.
+// Only known Album entries, counters and completion flags are used.
+// Never include a raw value, date, file name or unknown key in a report.
+const limit=64*1024*1024;
+const prefix='AVS.FieldAlbum.';
+const sections={mysteries:'Mysteries',duties:'Postal duties',tins:'Biscuit tins',stamps:'Stamps',postcards:'Postcards',seals:'Collection seals'};
+const catalog={
+  tins:[["gosau","Alois’s table tin"],["resi","Resi’s Vanillekipferl"],["steiner","Frau Steiner’s cake tin"],["wolfi","Wolfi’s studio tin"],["tin-lindau","Herbert’s Vanillekipferl"],["tin-altaussee","Für die Kinder"],["tin-obertraun","Für die Piloten"],["tin-wiesinger","Wiesinger’s Vanillekipferl"]],
+  stamps:[["van-stamp-wien","European beaver"],["van-stamp-linz","Common kingfisher"],["van-stamp-salzburg","Fire salamander"],["van-stamp-graz","Common grapevine"],["van-stamp-klagenfurt","Wörthersee"],["van-stamp-innsbruck","Wallcreeper"],["van-stamp-bregenz","Bodensee"],["van-stamp-feldkirch","Siberian iris"],["van-stamp-bludenz","Alpine ibex"],["LuftpostBadIschl","White-throated dipper"],["LuftpostGschwandt","Apple blossom"],["LuftpostGosau","Vorderer Gosausee"],["LuftpostObertraun","Hallstätter See"],["van-stamp-bad-mitterndorf","Star narcissus"],["LuftpostAltaussee","Altausseer See"],["van-stamp-liezen","White stork"],["van-stamp-st-johann-pongau","European larch"],["van-stamp-mittersill","Bearded vulture"],["van-stamp-brand","Lünersee"],["van-stamp-gargellen","Alpine marmot"],["van-stamp-schruns","Stemless gentian"],["van-stamp-dalaas","Black woodpecker"],["van-stamp-laengenfeld","Arnica"],["van-stamp-vent","Glacier buttercup"],["van-stamp-hochgurgl","Rock ptarmigan"],["van-stamp-soelden","Swiss stone pine"],["van-stamp-imst","European swallowtail"],["van-stamp-landeck","Piburger See"],["van-stamp-kitzbuehel","Chamois"],["van-stamp-st-johann-tirol","Lady’s-slipper orchid"],["van-stamp-saalfelden","European hare"],["van-stamp-zell-am-see","Zeller See"],["van-stamp-spittal","Millstätter See"],["van-stamp-lienz","Hoopoe"],["van-stamp-kals","Golden eagle"],["van-stamp-matrei","Alpine rose"],["van-stamp-tauernhaus","Spotted nutcracker"],["van-stamp-st-jakob","Mountain avens"],["van-stamp-leoben","European green woodpecker"],["van-stamp-bruck","Grüner See"],["van-stamp-zeltweg","Grey heron"],["van-stamp-vordernberg","Martagon lily"],["van-stamp-eisenerz","Leopoldsteiner See"],["van-stamp-hieflau","Eurasian otter"],["van-stamp-admont","Black stork"],["stamp-traunstein","Traunstein am Traunsee"],["stamp-steamer","The Wolfgangsee steamer"],["stamp-loser","Altaussee beneath the Loser"],["stamp-edelweiss","Edelweiss"]],
+  postcards:[["card-hallstatt","Hallstatt in summer"],["card-bludenz","Above Schruns"],["card-langenfeld","The Hintereisferner"],["card-mittersill","Zell am See"],["card-lienz","The Kalser Glocknerstraße"],["card-leoben","The Erzberg"],["card-beaver-wolfgangsee","St. Wolfgang"],["card-beaver-walsertal","St. Gerold"],["card-beaver-stuibenfall","Umhausen"],["card-beaver-krimml","Krimml"],["card-beaver-villgraten","Innervillgraten"],["card-beaver-seckau","Seckau"],["card-beaver-liezen","Aigen im Ennstal"],["card-beaver-pongau","Hüttschlag"],["card-beaver-feldkirch","Schnifis"],["card-beaver-imst","Jerzens"],["card-beaver-landeck","Kappl"],["card-beaver-spittal","Millstatt"],["card-beaver-bruck","Tragöß"],["card-beaver-zeltweg","Oberzeiring"],["card-beaver-wien","Hainburg"],["card-beaver-linz","Freistadt"],["card-beaver-salzburg","Werfen"],["card-beaver-graz","Leutschach"],["card-beaver-klagenfurt","Ferlach"],["card-beaver-innsbruck","Maria Waldrast"],["card-beaver-bregenz","Schwarzenberg"],["card-salzburg","Salzburg at first light"],["card-vienna","Vienna"],["card-graz","Graz"],["card-klagenfurt","Klagenfurt"],["card-linz","Linz"],["card-innsbruck","Innsbruck"],["card-bregenz","Bregenz"],["card-austria","Österreich"]],
+  duties:[["atlas-west","Western rotation"],["atlas-south","Southern rotation"],["otter-east","Salzburg East"],["otter-west","Salzburg West"],["otter-vorarlberg","Vorarlberg"],["otter-tirol","Tiroler Oberland"],["otter-osttirol","Carinthia and Osttirol"],["otter-styria","Upper Styria"],["beaver-ischl","Bad Ischl"],["beaver-bludenz","Bludenz"],["beaver-langenfeld","Längenfeld"],["beaver-mittersill","Mittersill"],["beaver-lienz","Lienz"],["beaver-leoben","Leoben"]],
+  mysteries:[["after-christmas","A seed catalogue for Christmas"],["gosau-cold","You'll catch your death"],["studio-inside","On the other side of the glass"],["franz-roadside","Roadside assistance"],["storm-landing","White on white"],["hand-to-hand","I’ll take it from here"],["all-strips","No forwarding address needed"],["welle-on-air","Wolfi, loud and clear"],["radio-traun","A voice on the Traun"],["post-that-flew","Through the static"],["luftpost","Home for Christmas"],["gosau-always-has-snow","Gosau always has snow"]],
+  seals:[["collection-tins","The biscuit tin collection"],["collection-stamps","A full sheet of stamps"],["collection-postcards","Greetings from Austria"],["collection-duties","The whole postal network"]],
+  halves:{"atlas-west":{"night":"atlas-west-night","evening":"atlas-west-evening"},"atlas-south":{"night":"atlas-south-night","evening":"atlas-south-evening"}},
+  sites:["QA55","QA21","QA20","QA35","QA36","QA31","LOGK","QA39","QA53","QA57","QA37","QA18","LOWG","QA17","QA54","QA41","QA33","LOWI","QA48","QA43","LOWK","QA34","LOGT","LOKL","QA32","QA16","LOWL","QA49","QA50","QA14","QA19","QA45","LOWS","QA38","QA60","QA51","QA62","LOIJ","QA42","QA40","LOWW","QA52","QA15","LOWZ","LOXZ"]
+};
+const entries=new Map();
+for(const group of Object.keys(sections)){
+  catalog[group].forEach(([id,title],i)=>entries.set(id,{group,title,slot:i+1}));
+}
+const permitted=new Set([
+  ...Array.from(entries.keys(),id=>'v1.'+id),
+  ...catalog.sites.map(s=>'Visit.v1.'+s),
+  'Landings.v1.QA18','Duty.v1.hand-to-hand','Duty.v1.storm-landing',
+  ...catalog.duties.map(([id])=>'Duty.v1.'+id),
+  ...Object.values(catalog.halves).flatMap(pair=>Object.values(pair).map(id=>'Duty.v1.'+id))
+]);
+function matches(b,i,s) {
+  if(i<0 || i+s.length>b.length) return false;
+  for(let n=0;n<s.length;n++) if(b[i+n]!==s.charCodeAt(n)) return false;
+  return true;
+}
+
+function readValue(key,raw){
+  if(raw==='')return 'No entry';
+  if(key.startsWith('v1.')){
+    try{
+      const data=JSON.parse(raw);
+      if(data && Number.isFinite(data.first) && data.first>0)return 'Saved';
+    }catch{}
+    return 'Unclear';
+  }
+  if(key==='Landings.v1.QA18')return /^[0-3]$/.test(raw)?Number(raw):'Unclear';
+  if(key.startsWith('Visit.')||key==='Duty.v1.hand-to-hand'||key==='Duty.v1.storm-landing'){
+    return raw==='1'?'Yes':raw==='0'?'No':'Unclear';
+  }
+  if(!/^\d{1,16}$/.test(raw)||!Number.isSafeInteger(Number(raw)))return 'Unclear';
+  return Number(raw)>0?'Yes':'No';
+}
+function scanProfile(b){
+  const v=new DataView(b.buffer,b.byteOffset,b.byteLength),u32=i=>v.getUint32(i,true);
+  if(b.length<32 || u32(8)+5!==b.length) return null;
+  const fields=new Map(),decode=new TextDecoder('utf-8',{fatal:true});
+  for(let i=b.indexOf(65);i!==-1;i=b.indexOf(65,i+1)){
+    if(i<12||!matches(b,i,prefix))continue;
+    const kLen=u32(i-4)-13;
+    if(kLen<=prefix.length||kLen>180||b[i+kLen]!==0)continue;
+    let key;
+    try{key=decode.decode(b.subarray(i+prefix.length,i+kLen));}catch{continue;}
+    if(!permitted.has(key))continue;
+    const at=i+kLen+13;
+    if(at>b.length)return null;
+    const n=u32(at-4)-13;
+    if(n<0||n>65536||at+n>=b.length||b[at+n]!==0)return null;
+    let value;
+    try{value=readValue(key,decode.decode(b.subarray(at,at+n)));}catch{value='Unclear';}
+    if(fields.has(key)&&fields.get(key)!==value)value='Unclear';
+    fields.set(key,value);
+    i=at+n;
+  }
+  return fields.size?fields:null;
+}
+function scanMission(b) {
+  // Native current-leg state is a snapshot. Replaying a mission can reset it.
+  try {
+    const v=new DataView(b.buffer,b.byteOffset,b.byteLength), u=i=>v.getUint32(i,true);
+    if(b.length<8 || u(0)!==1 || u(4)>Math.floor((b.length-8)/28)) return null;
+    let pos=8, answer='No entry';
+    const target='TWTF-LUFTPOST::LUFTPOST';
+    for(let i=0;i<u(4);i++){
+      const n=u(pos+8), name=pos+12, head=name+n;
+      if(n<2 || n>256 || b[head-1]!==0 || u(head+4)!==0) return null;
+      const end=u(head), total=u(head+8);
+      if(end> b.length || end<=head+12 || total>Math.floor((end-head-12)/29)) return null;
+      if(n===target.length+1 && matches(b,name,target)) {
+        const legs={};
+        let j=head+12;
+        for(let q=0;q<total;q++){
+          const len=u(j+8), field=j+12, val=field+len;
+          if(len<2 || len>256 || val+16>end || b[val-1]!==0) return null;
+          if(u(val)!==0 || u(val+4)!==4 || u(val+8)!==0) break;
+          for(const k of ['CURRENTLEG','MAXLEG']) if(len===k.length+1 && matches(b,field,k)) legs[k]=u(val+12);
+          j=val+16;
+          if(legs.CURRENTLEG!==undefined && legs.MAXLEG!==undefined) break;
+        }
+        answer=legs.MAXLEG===1 && (legs.CURRENTLEG===0 || legs.CURRENTLEG===1)
+          ? (legs.CURRENTLEG===1?'Complete (1/1)':'Currently 0/1'):'Unclear';
+      }
+      pos=end;
+    }
+    return pos===b.length ? answer : null;
+  } catch { return null; }
+}
+
+const missing='No entry';
+const read=(profile,key)=>profile?.get(key)??missing;
+const status=(profile,id)=>profile?read(profile,'v1.'+id):'Profile not selected';
+function tally(values,positive){
+  const saved=values.filter(x=>x===positive).length;
+  const unknown=values.filter(x=>x==='Unclear').length;
+  return {saved,unknown,total:values.length,label:saved+' / '+values.length+(unknown?' ('+unknown+' unclear)':'')};
+}
+function groupCount(p,group){
+  return tally(catalog[group].map(([id])=>status(p,id)),'Saved');
+}
+function detail(p,m,id,reveal=false){
+  const {group,title,slot}=entries.get(id);
+  const state=status(p,id);
+  const extra=[], notes=[];
+  const duty=k=>read(p,'Duty.v1.'+k);
+  const pair=catalog.halves[id];
+  const visible=reveal||state==='Saved'||group==='mysteries'||group==='seals'||
+    (pair&&Object.values(pair).some(k=>duty(k)==='Yes'));
+  const label=visible?title:sections[group]+' · #'+slot;
+  if(id==='gosau-always-has-snow'&&p){
+    const count=read(p,'Landings.v1.QA18'),visit=read(p,'Visit.v1.QA18');
+    extra.push(['Landing counter',typeof count==='number'?count+' / 3':count],['Visit flag',visit]);
+    if(state===missing&&count===3)notes.push('The counter reached three but the award is missing.');
+    if(count===missing&&visit==='Yes')notes.push('An older visit can count once. This save has no separate landing count.');
+    notes.push('The counter stops at three. A postal handover can mark a visit without adding a landing.');
+  }
+  if(id==='luftpost'&&m!==null){
+    extra.push(['Christmas mission',m]);
+    if(m==='Complete (1/1)'&&state===missing)notes.push('MSFS shows the mission complete but the Album award is missing.');
+    if(m==='Currently 0/1')notes.push('Replaying the story can reset mission progress. A zero cannot rule out a previous finish.');
+  }
+  if(id==='all-strips'&&p){
+    const visits=tally(catalog.sites.map(s=>read(p,'Visit.v1.'+s)),'Yes');
+    extra.push(['Visit flags',visits.label]);
+    if(visits.saved===visits.total&&state===missing)notes.push('All visit flags are present but the award is missing.');
+  }
+  if(id==='storm-landing'||id==='hand-to-hand')extra.push(['Duty flag',duty(id)]);
+  if(group==='duties'){
+    extra.push(['Full duty recorded',duty(id)]);
+    if(pair)extra.push(['Night run',duty(pair.night)],['Evening run',duty(pair.evening)]);
+    if(state===missing&&(duty(id)==='Yes'||(pair&&duty(pair.night)==='Yes'&&duty(pair.evening)==='Yes'))){
+      notes.push('The duty has a completion record but the award is missing.');
+    }
+  }
+  if(group==='seals'){
+    const members=groupCount(p,id.slice('collection-'.length));
+    extra.push(['Items saved',members.label]);
+    if(state==='Saved'&&members.saved<members.total)notes.push('The Album hides this seal when a member is missing or unreadable.');
+    if(state===missing&&members.saved===members.total)notes.push('Every item is saved but the seal is missing.');
+  }
+  return {label,state,extra,notes};
+}
+function reportText(issue,selected,p,m,reveal){
+  const lines=[];
+  if(issue.trim())lines.push(issue.trim());
+  for(const id of selected){
+    if(!entries.has(id)||(!p&&!(id==='luftpost'&&m!==null)))continue;
+    const item=detail(p,m,id,reveal);
+    lines.push([item.label+' — '+item.state,...item.extra.map(([k,v])=>'  '+k+' — '+v)].join('\n'));
+  }
+  return lines.length?['Luftpost · MSFS 2024',...lines].join('\n\n'):'';
+}
+/* UI */
+const el=id=>document.getElementById(id);
+let request=0,profile=null,mission=null,group='mysteries';
+const selected=new Set();
+function make(tag,text,className){
+  const node=document.createElement(tag);
+  if(text!==undefined)node.textContent=text;
+  if(className)node.className=className;
+  return node;
+}
+function preview(){
+  const report=reportText(el('description').value,selected,profile,mission,el('reveal').checked);
+  el('text').value=report;
+  el('text').rows=Math.min(14,Math.max(4,report.split('\n').length+1));
+  el('copy').disabled=!report;
+  el('message').textContent='';
+}
+function refresh(){
+  el('selection').replaceChildren();
+  for(const id of selected){
+    const item=detail(profile,mission,id,el('reveal').checked);
+    const button=make('button',item.label+' ×','secondary');
+    button.type='button';
+    button.setAttribute('aria-label','Remove '+item.label+' from report');
+    button.onclick=()=>{selected.delete(id);renderGroup();refresh();};
+    el('selection').append(button);
+  }
+  preview();
+}
+function renderGroup(){
+  el('values').replaceChildren();
+  for(const b of el('groups').children)b.setAttribute('aria-pressed',String(b.value===group));
+  const rows=profile?catalog[group]:[['luftpost']];
+  for(const [id] of rows){
+    const item=detail(profile,mission,id,el('reveal').checked);
+    const row=make('div',undefined,'item'+(selected.has(id)?' active':''));
+    const label=make('label'),box=make('input');
+    box.type='checkbox';box.autocomplete='off';box.checked=selected.has(id);
+    box.onchange=()=>{
+      if(box.checked)selected.add(id);else selected.delete(id);
+      row.className='item'+(box.checked?' active':'');
+      refresh();
+    };
+    label.append(box,make('span',item.label),make('strong',item.state,item.state==='Saved'?'':'dim'));
+    row.append(label);
+    if(item.extra.length||item.notes.length){
+      const sub=make('small');
+      if(item.extra.length)sub.append(make('b',item.extra.map(([k,v])=>k+' — '+v).join('  ·  ')));
+      if(item.notes.length)sub.append(make('div',item.notes.join(' ')));
+      row.append(sub);
+    }
+    el('values').append(row);
+  }
+}
+function render(){
+  const score=profile?tally([...entries.keys()].map(id=>status(profile,id)),'Saved'):null;
+  el('score').textContent=profile?'Field Album · '+score.label+' saved':'Christmas mission';
+  el('summary').textContent=profile?(mission!==null?'Mission file included. Its progress appears under Home for Christmas.':'Choose a section to see your results. For evidence of a Christmas finish, choose both files together.'):'Choose profile_00 alongside this file to check the Album awards.';
+  el('showlabel').hidden=!profile;
+  el('groups').replaceChildren();
+  if(profile)for(const [key,name] of Object.entries(sections)){
+    const count=groupCount(profile,key);
+    const button=make('button',name+' '+count.saved+'/'+count.total);
+    button.type='button';button.value=key;
+    button.onclick=()=>{group=key;renderGroup();};
+    el('groups').append(button);
+  }
+  el('results').hidden=false;
+  renderGroup();
+  refresh();
+  el('score').scrollIntoView({block:'nearest'});
+}
+function reset(){
+  ++request;
+  profile=mission=null;group='mysteries';selected.clear();
+  el('results').hidden=true;
+  el('reveal').checked=false;
+  for(const id of ['values','groups','selection'])el(id).replaceChildren();
+  el('files').value='';
+  for(const id of ['error','message','summary','score'])el(id).textContent='';
+  el('choose').disabled=false;
+  preview();
+}
+async function inspect(input){
+  const files=Array.from(input);
+  reset();
+  if(!files.length)return;
+  if(files.length>2){el('error').textContent='Choose one profile and, optionally, one mission save.';return;}
+  const token=request;
+  el('choose').disabled=true;
+  let p=null,m=null;
+  const warnings=[];
+  for(const file of files) {
+    if(file.size>limit || !file.size){warnings.push('Skipped an empty file or one larger than 64 MB.');continue;}
+    try {
+      const bytes=new Uint8Array(await file.arrayBuffer());
+      if(token!==request) return;
+      const parsed=scanProfile(bytes);
+      if(parsed) {
+        if(p){reset();el('error').textContent='Choose only one Album profile at a time.';return;}
+        p=parsed;
+      } else {
+        const leg=scanMission(bytes);
+        if(leg!==null) {
+          if(m!==null){reset();el('error').textContent='Choose only one mission save at a time.';return;}
+          m=leg;
+        } else warnings.push('Could not identify a supported save with Luftpost data. Check the file and account. This does not mean you have zero landings.');
+      }
+    } catch {warnings.push('Could not read one of the files. Try a local copy after closing MSFS.');}
+  }
+  if(token!==request)return;
+  el('choose').disabled=false;
+  el('error').textContent=warnings.join('\n');
+  if(!p && m===null)return;
+
+  profile=p;mission=m;
+  render();
+}
+el('choose').onclick=()=>el('files').click();
+el('files').onchange=e=>inspect(e.target.files);
+el('description').oninput=preview;
+el('reveal').onchange=()=>{renderGroup();refresh();};
+el('remove').onclick=reset;
+el('reset').onclick=()=>{
+  el('description').value=''; el('optional').open=false; reset();
+  el('description').focus();
+};
+el('copy').onclick=async()=>{
+  const text=el('text');
+  if(!text.value) return;
+  try {
+    await navigator.clipboard.writeText(text.value);
+    el('message').textContent='Report copied. Paste it into your private message to send it.';
+  } catch {
+    text.focus();text.select();
+    el('message').textContent='The browser blocked automatic copying. Press Ctrl+C to copy the selected result.';
+  }
+};
+for (const name of ['dragover','drop']) window.addEventListener(name,e=>e.preventDefault());
+el('drop').ondragover=e=>{e.preventDefault();el('drop').classList.add('drag');};
+el('drop').ondragleave=()=>el('drop').classList.remove('drag');
+el('drop').ondrop=e=>{e.preventDefault();el('drop').classList.remove('drag');inspect(e.dataTransfer.files);};
+reset();
+</script></body></html>
